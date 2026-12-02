@@ -229,7 +229,7 @@ CREATE TABLE dbo.ProjectService
 (
     project_id BIGINT NOT NULL,
     service_id INT NOT NULL,
-    CONSTRAINT PK_ProjectService PRIMARY KEY (project_id, sevice_id),
+    CONSTRAINT PK_ProjectService PRIMARY KEY (project_id, service_id),
     CONSTRAINT FK_ProjectService_Project FOREIGN KEY (project_id)
         REFERENCES dbo.Project(project_id),
     CONSTRAINT FK_ProjectService_Service FOREIGN KEY (sevice_id)
