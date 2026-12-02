@@ -131,9 +131,9 @@ CREATE TABLE dbo.UserAccount
       (
         service_id INT IDENTITY (1,1) NOT NULL,
         category_id INT NOT NULL,
-        sevice_name NVARCHAR (200) NOT NULL,
+        service_name NVARCHAR (200) NOT NULL,
         description NVARCHAR (1000) NULL,
-        constraint pk_AIService primary key (sevice_id),
+        constraint pk_AIService primary key (service_id),
         constraint fk_AIService_AICategory foreign key (category_id)
         references dbo.AICategory (category_id)
       );
@@ -165,11 +165,11 @@ CREATE TABLE dbo.UserAccount
             freelancer_id BIGINT NOT NULL,
             service_id    INT NOT NULL,
             base_rate     DECIMAL(12,2) NOT NULL,
-            CONSTRAINT PK_FreelancerService PRIMARY KEY (freelancer_id, sevice_id),
+            CONSTRAINT PK_FreelancerService PRIMARY KEY (freelancer_id, service_id),
             CONSTRAINT FK_FreelancerService_Freelancer FOREIGN KEY (freelancer_id)
                 REFERENCES dbo.Freelancer(freelancer_id),
-            CONSTRAINT FK_FreelancerService_Service FOREIGN KEY (sevice_id)
-                REFERENCES dbo.AIService(sevice_id),
+            CONSTRAINT FK_FreelancerService_Service FOREIGN KEY (service_id)
+                REFERENCES dbo.AIService(service_id),
             CONSTRAINT CK_FreelancerService_BaseRate CHECK (base_rate >= 0)
         );
         GO
