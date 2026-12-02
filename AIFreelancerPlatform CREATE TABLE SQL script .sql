@@ -232,8 +232,8 @@ CREATE TABLE dbo.ProjectService
     CONSTRAINT PK_ProjectService PRIMARY KEY (project_id, service_id),
     CONSTRAINT FK_ProjectService_Project FOREIGN KEY (project_id)
         REFERENCES dbo.Project(project_id),
-    CONSTRAINT FK_ProjectService_Service FOREIGN KEY (sevice_id)
-        REFERENCES dbo.AIService(sevice_id)
+    CONSTRAINT FK_ProjectService_Service FOREIGN KEY (service_id)
+        REFERENCES dbo.AIService(service_id)
 );
 GO
 
