@@ -440,7 +440,7 @@ GO
 --indexes for joints and filters 
 CREATE INDEX IX_Project_ClientStatus ON dbo.Project(client_id, project_status);
 CREATE INDEX IX_ProjectRequirement_Skill ON dbo.ProjectRequirement(skill_id);
-CREATE INDEX IX_ProjectService_Service ON dbo.ProjectService(sevice_id);
+CREATE INDEX IX_ProjectService_Service ON dbo.ProjectService(service_id);
 CREATE INDEX IX_Proposal_ProjectStatus ON dbo.Proposal(project_id, proposal_status);
 CREATE INDEX IX_Proposal_FreelancerDate ON dbo.Proposal(freelancer_id, submitted_at);
 CREATE INDEX IX_Payment_AssignmentStatus ON dbo.Payment(assignment_id, payment_status);
