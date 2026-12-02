@@ -117,11 +117,11 @@ CREATE TABLE dbo.UserAccount
       CREATE TABLE dbo. AISkill
       (
          skill_id INT IDENTITY (1,1) NOT NULL,
-         cat_id INT NOT NULL,
+         category_id INT NOT NULL,
          skill_name NVARCHAR (150) NOT NULL,
          description NVARCHAR (1000) NULL,
          constraint pk_AISkill primary key (skill_id),
-         constraint fk_AISkill_AICategory foreign key (cat_id)
+         constraint fk_AISkill_AICategory foreign key (category_id)
          references dbo.AICategory (category_id)
       );
       go
