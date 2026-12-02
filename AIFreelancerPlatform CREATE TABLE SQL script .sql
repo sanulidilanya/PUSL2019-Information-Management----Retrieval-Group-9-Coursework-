@@ -129,7 +129,7 @@ CREATE TABLE dbo.UserAccount
       --AI SERVICES 
       CREATE TABLE dbo.AIService 
       (
-        sevice_id INT IDENTITY (1,1) NOT NULL,
+        service_id INT IDENTITY (1,1) NOT NULL,
         category_id INT NOT NULL,
         sevice_name NVARCHAR (200) NOT NULL,
         description NVARCHAR (1000) NULL,
@@ -163,7 +163,7 @@ CREATE TABLE dbo.UserAccount
           CREATE TABLE dbo.FreelancerService
         (
             freelancer_id BIGINT NOT NULL,
-            sevice_id    INT NOT NULL,
+            service_id    INT NOT NULL,
             base_rate     DECIMAL(12,2) NOT NULL,
             CONSTRAINT PK_FreelancerService PRIMARY KEY (freelancer_id, sevice_id),
             CONSTRAINT FK_FreelancerService_Freelancer FOREIGN KEY (freelancer_id)
@@ -228,7 +228,7 @@ GO
 CREATE TABLE dbo.ProjectService
 (
     project_id BIGINT NOT NULL,
-    sevice_id INT NOT NULL,
+    service_id INT NOT NULL,
     CONSTRAINT PK_ProjectService PRIMARY KEY (project_id, sevice_id),
     CONSTRAINT FK_ProjectService_Project FOREIGN KEY (project_id)
         REFERENCES dbo.Project(project_id),
