@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<p><a href="/freelancers">&larr; All freelancers</a></p>
+<div class="card">
+  <h1><%= f.display_name %></h1>
+  <p><strong><%= f.professional_title %></strong></p>
+  <p class="muted">$<%= Number(f.hourly_rate).toFixed(2) %>/hr | <%= f.availability_status %></p>
+  <% if (f.biography) { %><p><%= f.biography %></p><% } %>
+  <% if (f.portfolio_url) { %><p><a href="<%= f.portfolio_url %>" target="_blank" rel="noopener noreferrer">Portfolio</a></p><% } %>
+</div>
+<div class="grid2">
+  <section class="card"><h2>AI skills</h2>
+    <% if (!skills.length) { %><p class="muted">None listed.</p><% } %>
+    <ul class="plain"><% skills.forEach(function (s) { %><li><strong><%= s.skill_name %></strong> <span class="muted">(<%= s.category_name %>)</span><br><span class="muted"><%= s.proficiency_level %> | <%= s.years_experience %> yr</span></li><% }) %></ul>
+  </section>
+  <section class="card"><h2>AI services</h2>
+    <% if (!services.length) { %><p class="muted">None listed.</p><% } %>
+    <ul class="plain"><% services.forEach(function (s) { %><li><strong><%= s.service_name %></strong><br><span class="muted">from $<%= Number(s.base_rate).toFixed(2) %></span></li><% }) %></ul>
+  </section>
+</div>
+<%- include('partials/footer') %>
