@@ -1,0 +1,13 @@
+<%- include('partials/header') %>
+<section class="hero">
+  <h1>Hire AI experts. Offer AI services.</h1>
+  <p>Machine learning, NLP, computer vision, generative AI and analytics freelancers, all in one place.</p>
+  <p>
+    <% if (!currentUser) { %>
+      <a class="btn" href="/register">Create an account</a> <a class="btn secondary" href="/freelancers">Browse freelancers</a>
+    <% } else { %>
+      <a class="btn" href="/profile">Go to my profile</a> <a class="btn secondary" href="/freelancers">Browse freelancers</a>
+    <% } %>
+  </p>
+</section>
+<%- include('partials/footer') %>

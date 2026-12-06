@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | AI Freelance Hub</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container nav">
+    <a class="brand" href="/">AI Freelance Hub</a>
+    <nav>
+      <a href="/freelancers">Freelancers</a>
+      <%# MEMBERS 4-6: add your navigation links here (Projects, Proposals, Payments, Reports...) %>
+      <% if (currentUser) { %>
+        <% if (currentUser.role === 'freelancer') { %>
+          <a href="/skills">My Skills</a>
+          <a href="/services">My Services</a>
+        <% } %>
+        <a href="/profile">Profile</a>
+        <form method="post" action="/logout" class="inline">
+          <button type="submit" class="link-btn">Log out (<%= currentUser.name %>)</button>
+        </form>
+      <% } else { %>
+        <a href="/login">Log in</a>
+        <a class="btn small" href="/register">Register</a>
+      <% } %>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <% if (flash) { %><div class="alert <%= flash.type %>"><%= flash.text %></div><% } %>
+  <% if (typeof errors !== 'undefined' && errors && errors.length) { %>
+    <div class="alert error"><ul><% errors.forEach(function (e) { %><li><%= e %></li><% }) %></ul></div>
+  <% } %>

@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<h1>Freelancers</h1>
+<form method="get" action="/freelancers" class="filter">
+  <label>Filter by skill
+    <select name="skill" onchange="this.form.submit()">
+      <option value="">All skills</option>
+      <% skills.forEach(function (s) { %><option value="<%= s.skill_id %>" <%= selectedSkill === s.skill_id ? 'selected' : '' %>><%= s.skill_name %></option><% }) %>
+    </select>
+  </label>
+  <noscript><button class="btn small" type="submit">Filter</button></noscript>
+</form>
+<% if (!freelancers.length) { %><p class="muted">No freelancers match.</p><% } %>
+<div class="cards">
+  <% freelancers.forEach(function (f) { %>
+    <article class="card">
+      <h2><a href="/freelancers/<%= f.freelancer_id %>"><%= f.display_name %></a></h2>
+      <p><%= f.professional_title %></p>
+      <p class="muted">$<%= Number(f.hourly_rate).toFixed(2) %>/hr | <%= f.availability_status %></p>
+      <p><small><%= f.skill_list || 'No skills listed yet' %></small></p>
+    </article>
+  <% }) %>
+</div>
+<%- include('partials/footer') %>
